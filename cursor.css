@@ -172,3 +172,90 @@ html.cx-on input:not([type]), html.cx-on textarea, html.cx-on [contenteditable="
 }
 @media (pointer: coarse), (hover: none) { #cx, #cx-lens { display: none !important; } }
 #cx svg { max-width: none; max-height: none; display: block; }
+
+/* ================= SECRET DECODER ================= */
+#cx-sec {
+  position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; pointer-events: none;
+  z-index: var(--z-cursor, 10001); visibility: hidden; clip-path: circle(0px at 0 0);
+  contain: layout style paint;
+}
+#cx-sec * { pointer-events: none; }
+.cx-sbg { position: absolute; inset: 0; background: var(--ink); }
+.cx-stxt {
+  position: absolute; left: 0; top: 0; width: 400px;
+  font: 500 24px/1.3 var(--f-mono, monospace); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--bone); word-break: break-word; will-change: transform;
+}
+.cx-iris { position: absolute; left: -75px; top: -75px; width: 150px; height: 150px; overflow: visible; max-width: none; will-change: transform; transform-origin: 75px 75px; }
+.cx-iris { transform-origin: 75px 75px; }
+
+#cx-hud {
+  position: fixed; right: 24px; bottom: 64px; z-index: calc(var(--z-cursor, 10001) + 2);
+  display: flex; flex-direction: column-reverse; align-items: flex-end; gap: 8px; pointer-events: none;
+}
+.cx-chip {
+  font: 500 11px/1.4 var(--f-mono, monospace); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--bone); background: var(--ink); border: 1px solid var(--signal);
+  padding: 9px 12px 8px; display: flex; flex-direction: column; gap: 7px; max-width: min(420px, 84vw);
+  transition: opacity .45s linear, transform .45s var(--ease-out);
+}
+.cx-chip.stamp { animation: cx-stamp .5s cubic-bezier(.2, 1.5, .35, 1) both; }
+.cx-chip.all { border-color: var(--bone); background: var(--signal); color: var(--ink); animation: cx-stamp .6s cubic-bezier(.2, 1.5, .35, 1) both; }
+.cx-chip.out { opacity: 0; transform: translateX(14px); }
+.cx-pips { display: flex; gap: 3px; }
+.cx-pips b { width: 14px; height: 4px; background: rgba(233, 229, 218, .18); }
+.cx-pips b.on { background: var(--signal); }
+.cx-pips b.new { animation: cx-pip .7s steps(2) 3 .3s; }
+@keyframes cx-stamp {
+  0% { opacity: 0; transform: scale(2.3) rotate(-9deg); }
+  50% { opacity: 1; transform: scale(.92) rotate(1.2deg); }
+  72% { transform: scale(1.04) rotate(-.4deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+@keyframes cx-pip { 50% { background: var(--bone); } }
+
+#cx-hint {
+  position: fixed; right: 70px; bottom: 30px; z-index: calc(var(--z-cursor, 10001) + 2);
+  font: 400 10px/1 var(--f-mono, monospace); letter-spacing: .2em; color: var(--dim);
+  opacity: 0; transition: opacity .8s linear; pointer-events: none; white-space: nowrap;
+}
+#cx-hint::before { content: "◎ "; color: var(--signal); }
+#cx-hint.on { opacity: .85; }
+#cx-hint.far { opacity: 0 !important; }
+@media (hover: none) {
+  [data-secret] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+  #cx-hint { display: none; }
+  #cx-hud { bottom: 20px; right: 12px; }
+}
+
+/* ---- secret cinematics ---- */
+.cx-stxt { word-break: normal; }
+.cx-stxt .w { display: inline-block; white-space: nowrap; }
+.cx-stxt b { display: inline-block; font-weight: 500; color: var(--faint, #4a4840); transform-origin: 50% 60%; backface-visibility: hidden; }
+.cx-stxt b.r { color: var(--bone); animation: cx-flap .34s cubic-bezier(.2, .9, .3, 1.2) both; }
+.cx-stxt b.r.s { animation: none; }
+.cx-stxt::after {
+  content: ""; display: block; height: 2px; margin-top: 10px; background: var(--signal);
+  transform: scaleX(0); transform-origin: 0 50%;
+}
+#cx-sec.lock .cx-stxt::after { animation: cx-draw .55s var(--ease-out) forwards; }
+@keyframes cx-flap {
+  0% { transform: translateY(-9px) rotateX(-95deg); opacity: 0; color: var(--signal); }
+  60% { transform: translateY(1px) rotateX(12deg); opacity: 1; color: var(--signal); }
+  100% { transform: none; opacity: 1; color: var(--bone); }
+}
+@keyframes cx-draw { to { transform: scaleX(1); } }
+.cx-scn {
+  position: absolute; inset: 0; opacity: 0; transition: opacity .12s linear;
+  background: repeating-linear-gradient(0deg, rgba(11, 11, 10, .55) 0 1px, transparent 1px 3px);
+}
+#cx-sec.scn .cx-scn { opacity: 1; }
+#cx-sec.jit .cx-stxt { animation: cx-jit .3s steps(1) both; }
+#cx-sec.jit .cx-stxt b.r { text-shadow: 2px 0 var(--signal), -2px 0 rgba(233, 229, 218, .45); }
+@keyframes cx-jit { 0% { margin-left: 3px; } 20% { margin-left: -2px; } 40% { margin-left: 2px; } 60% { margin-left: -3px; } 80% { margin-left: 1px; } 100% { margin-left: 0; } }
+.cx-pl { opacity: 0; transform-box: fill-box; transform-origin: center; }
+#cx-sec.lock .cx-pl { animation: cx-pulse .6s var(--ease-out) both; }
+@keyframes cx-pulse { 0% { opacity: 1; transform: scale(.6); } 100% { opacity: 0; transform: scale(1.1); } }
+.cx-chip.land { animation: cx-land .35s cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes cx-land { 0% { transform: scale(1.25) rotate(-3deg); border-color: var(--bone); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cx-stxt b.r { animation: none; color: var(--bone); } .cx-stxt::after { transform: scaleX(1); } }
