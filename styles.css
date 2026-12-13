@@ -1271,8 +1271,8 @@ body.is-loaded .hero__scroll { opacity: 1; }
   text-transform: uppercase;
   color: var(--dim);
 }
-.panel__body { margin-top: clamp(28px, 4vw, 48px); max-width: 760px; }
-.panel__body > p { font-size: clamp(17px, 1.5vw, 21px); line-height: 1.5; color: var(--bone); }
+.panel__body { margin-top: clamp(28px, 4vw, 48px); max-width: none; }
+.panel__body > p { font-size: clamp(17px, 1.5vw, 21px); line-height: 1.5; color: var(--bone); max-width: 760px; }
 .panel__body .btn { margin-top: 32px; }
 
 .flow {
@@ -2211,3 +2211,17 @@ body:has(#panel.is-open) .hud__section { opacity: 0; pointer-events: none; }
   .hero__name { font-size: clamp(48px, 18.5vw, 160px); }
   .hud__section { display: none; }
 }
+
+/* live-demo host + card badge */
+.panel__body .demo { margin: clamp(28px, 4vw, 48px) 0; }
+.panel__body .demo:empty { display: none; }
+.proj__live {
+  position: absolute; left: 32px; bottom: 100%; transform: translateY(calc(100% + 14px));
+  display: none;
+}
+.proj { position: relative; }
+.proj .proj__live {
+  display: inline-flex; position: absolute; top: 14px; right: 18px; left: auto; bottom: auto; transform: none;
+  padding: 3px 8px; border: 1px solid var(--signal); color: var(--signal); font-size: 10px; letter-spacing: .14em; z-index: 2;
+}
+.proj:hover .proj__live { background: var(--signal); color: var(--ink); }

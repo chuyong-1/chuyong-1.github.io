@@ -19,6 +19,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=Big+Shoulders+Display:wght@600;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="cursor.css">
+<link rel="stylesheet" href="skills.css">
+<link rel="stylesheet" href="demos-a.css">
+<link rel="stylesheet" href="demos-b.css">
+<link rel="stylesheet" href="homage.css">
+<script src="cursor.js" defer></script>
+<script src="skills.js" defer></script>
+<script src="demos-a.js" defer></script>
+<script src="demos-b.js" defer></script>
+<script src="homage.js" defer></script>
 <script src="main.js" defer></script>
 </head>
 <body>
@@ -47,11 +57,6 @@
 <div class="grain" aria-hidden="true"></div>
 <div class="bg-grid" aria-hidden="true"></div>
 <div id="wipe" aria-hidden="true"></div>
-<div id="cursor" aria-hidden="true">
-  <div class="cursor__ring"><span class="cursor__label"></span></div>
-  <div class="cursor__dot"></div>
-  <div class="cursor__read">X0000 Y0000</div>
-</div>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <!-- ============ HUD ============ -->
@@ -87,6 +92,7 @@
     <a class="rail__tick" data-target="#gate" href="#gate" data-nav><i>04 GATE</i></a>
     <a class="rail__tick" data-target="#experience" href="#experience" data-nav><i>05 RECORD</i></a>
     <a class="rail__tick" data-target="#stack" href="#stack" data-nav><i>06 STACK</i></a>
+    <a class="rail__tick" data-target="#agents" href="#agents" data-nav><i>∞ HOMAGE</i></a>
     <a class="rail__tick" data-target="#beyond" href="#beyond" data-nav><i>07 BEYOND</i></a>
     <a class="rail__tick" data-target="#contact" href="#contact" data-nav><i>08 CONTACT</i></a>
   </nav>
@@ -236,6 +242,7 @@
     <div class="work__track">
 
       <article class="proj" data-cursor="OPEN" data-hover tabindex="0">
+        <span class="proj__live label">▶ Live demo</span>
         <span class="proj__n">01</span>
         <span class="label proj__tag">PERSONAL AGENT · WHATSAPP</span>
         <h3 class="proj__title">Pip</h3>
@@ -243,6 +250,7 @@
         <div class="proj__stat"><strong>1</strong><span>chat is the whole interface</span></div>
         <div class="proj__detail" hidden>
           <p>Tasks and reminders, instant chat search, replies drafted for your yes, read-only Gmail lookups, laptop control and Codex/Claude coding jobs — all through one chat you already use. Safety-first: every outgoing action waits for approval.</p>
+          <div class="demo" data-demo="pip"></div>
           <ol class="flow">
             <li class="flow__node"><b>WhatsApp</b><span>“Message yourself” chat</span></li>
             <li class="flow__node"><b>Pip runtime</b><span>always-on on the laptop</span></li>
@@ -256,6 +264,7 @@
       </article>
 
       <article class="proj" data-cursor="OPEN" data-hover tabindex="0">
+        <span class="proj__live label">▶ Live demo</span>
         <span class="proj__n">02</span>
         <span class="label proj__tag">VOICE AI · ON-DEVICE</span>
         <h3 class="proj__title">Jarvis</h3>
@@ -263,6 +272,7 @@
         <div class="proj__stat"><strong data-count="34">34</strong><span>tok/s · 7B LLM on a 6 GB laptop GPU</span></div>
         <div class="proj__detail" hidden>
           <p>Everything runs on the laptop: no API keys, no network. The LLM runs through llama.cpp, and file tools are sandboxed so the assistant can only touch what it's allowed to.</p>
+          <div class="demo" data-demo="jarvis"></div>
           <ol class="flow">
             <li class="flow__node"><b>Wake word</b><span>always listening, locally</span></li>
             <li class="flow__node"><b>Speech-to-text</b><span>Whisper, on-device</span></li>
@@ -276,6 +286,7 @@
       </article>
 
       <article class="proj" data-cursor="OPEN" data-hover tabindex="0">
+        <span class="proj__live label">▶ Live demo</span>
         <span class="proj__n">03</span>
         <span class="label proj__tag">AGENTIC COMMERCE</span>
         <h3 class="proj__title">AI-Growth</h3>
@@ -283,6 +294,7 @@
         <div class="proj__stat"><strong data-count="100" data-suffix="%">100%</strong><span>policy compliance under concurrent load</span></div>
         <div class="proj__detail" hidden>
           <p>The sales agent can be as creative as it likes — it never touches money directly. Every proposal passes a gate with no LLM inside, and every verdict is chained into a tamper-evident ledger. You can play with a live version further down this page.</p>
+          <div class="demo" data-demo="aigrowth"></div>
           <ol class="flow">
             <li class="flow__node"><b>Sales agent</b><span>Claude API · drafts JSON proposal</span></li>
             <li class="flow__node flow__node--gate"><b>Gatekeeper</b><span>limits · caps · budget · sign-off</span></li>
@@ -295,6 +307,7 @@
       </article>
 
       <article class="proj" data-cursor="OPEN" data-hover tabindex="0">
+        <span class="proj__live label">▶ Live demo</span>
         <span class="proj__n">04</span>
         <span class="label proj__tag">BANAO TECHNOLOGIES</span>
         <h3 class="proj__title">NERVE · AXON</h3>
@@ -302,6 +315,7 @@
         <div class="proj__stat"><strong data-count="35" data-suffix="%">35%</strong><span>lower cross-agent orchestration latency</span></div>
         <div class="proj__detail" hidden>
           <p>AXON is a multi-agent meeting intelligence and workforce orchestration platform (IRIS, NERVE, CELL, CORTEX, STROMA). NERVE is the deterministic layer every other agent runs on — no LLM in the loop, just reliable delivery and scheduling.</p>
+          <div class="demo" data-demo="nerve"></div>
           <ol class="flow">
             <li class="flow__node"><b>Events in</b><span>meetings · Slack · webhooks</span></li>
             <li class="flow__node"><b>Outbox</b><span>no event lost on failure</span></li>
@@ -314,6 +328,7 @@
       </article>
 
       <article class="proj" data-cursor="OPEN" data-hover tabindex="0">
+        <span class="proj__live label">▶ Live demo</span>
         <span class="proj__n">05</span>
         <span class="label proj__tag">DISINFORMATION AI</span>
         <h3 class="proj__title">Verity</h3>
@@ -321,6 +336,7 @@
         <div class="proj__stat"><strong data-count="4" data-suffix="×">4×</strong><span>smaller models via INT8 quantization</span></div>
         <div class="proj__detail" hidden>
           <p>Three independent detectors look at a post from different angles; their signals are fused into one credibility score that explains which part drove the verdict.</p>
+          <div class="demo" data-demo="verity"></div>
           <ol class="flow">
             <li class="flow__node"><b>Input</b><span>text + images</span></li>
             <li class="flow__node"><b>Text forensics</b><span>style &amp; manipulation cues</span></li>
@@ -334,6 +350,7 @@
       </article>
 
       <article class="proj" data-cursor="OPEN" data-hover tabindex="0">
+        <span class="proj__live label">▶ Live demo</span>
         <span class="proj__n">06</span>
         <span class="label proj__tag">CANDIDATE RANKING</span>
         <h3 class="proj__title">Hiring Agent</h3>
@@ -341,6 +358,7 @@
         <div class="proj__stat"><strong data-count="91" data-suffix="%">91%</strong><span>agreement with human reviewers</span></div>
         <div class="proj__detail" hidden>
           <p>Résumés are parsed into a strict schema, matched against the rubric with embeddings, and scored — with anti-cheat checks for keyword stuffing and hidden text.</p>
+          <div class="demo" data-demo="hiring"></div>
           <ol class="flow">
             <li class="flow__node"><b>Parse</b><span>1,000+ applications</span></li>
             <li class="flow__node"><b>Extract</b><span>schema-constrained fields</span></li>
@@ -354,6 +372,7 @@
       </article>
 
       <article class="proj" data-cursor="OPEN" data-hover tabindex="0">
+        <span class="proj__live label">▶ Live demo</span>
         <span class="proj__n">07</span>
         <span class="label proj__tag">EDGE AI</span>
         <h3 class="proj__title">PixelScribe</h3>
@@ -361,6 +380,7 @@
         <div class="proj__stat"><strong>0</strong><span>servers needed — it all runs client-side</span></div>
         <div class="proj__detail" hidden>
           <p>Drop in an image, click on any text, retype it. The original text is lifted out, the background is rebuilt, and the new text is drawn back in a matching font — without the image ever leaving your machine.</p>
+          <div class="demo" data-demo="pixelscribe"></div>
           <ol class="flow">
             <li class="flow__node"><b>Image</b><span>stays in the browser</span></li>
             <li class="flow__node"><b>OCR</b><span>Tesseract via WebAssembly</span></li>
@@ -374,6 +394,7 @@
       </article>
 
       <article class="proj" data-cursor="OPEN" data-hover tabindex="0">
+        <span class="proj__live label">▶ Live demo</span>
         <span class="proj__n">08</span>
         <span class="label proj__tag">ANOMALY DETECTION</span>
         <h3 class="proj__title">Fund Integrity Monitor</h3>
@@ -381,6 +402,7 @@
         <div class="proj__stat"><strong data-count="100" data-suffix="%">100%</strong><span>of flags come with a plain-English reason</span></div>
         <div class="proj__detail" hidden>
           <p>Instead of a black-box score, every flag says why: “refunds 4× this person's usual rate and 3× their peers'.” Decisions are written to a hash-chained audit trail.</p>
+          <div class="demo" data-demo="fund"></div>
           <ol class="flow">
             <li class="flow__node"><b>Transactions</b><span>refunds · discounts · voids</span></li>
             <li class="flow__node"><b>Self baseline</b><span>vs own history</span></li>
@@ -577,56 +599,16 @@
   </div></div>
 </div>
 
-<section class="sec stack stack--grid" aria-label="Tool list">
-  <div class="stack__filter" role="tablist">
-    <button data-filter="all" class="is-active">All</button>
-    <button data-filter="llm">LLMs &amp; agents</button>
-    <button data-filter="ml">ML &amp; vision</button>
-    <button data-filter="data">Retrieval &amp; data</button>
-    <button data-filter="backend">Backend &amp; apps</button>
-    <button data-filter="infra">Infra &amp; tools</button>
-    <span class="ind"></span>
+<section id="skills" class="sec skills" aria-label="Skills patch bay">
+  <div id="patchbay"></div>
+</section>
+
+<!-- ============ ∞ HOMAGE ============ -->
+<section id="agents" class="sec homage" data-section="§∞ / HOMAGE">
+  <div class="sec__head">
+    <span class="idx">∞</span><span class="label">Homage / To the models that build with me</span>
   </div>
-  <ul class="stack__grid">
-    <li class="chip" data-cat="llm">LangGraph</li>
-    <li class="chip" data-cat="llm">LangChain</li>
-    <li class="chip" data-cat="llm">Claude API</li>
-    <li class="chip" data-cat="llm">OpenAI API</li>
-    <li class="chip" data-cat="llm">Gemini</li>
-    <li class="chip" data-cat="llm">Ollama</li>
-    <li class="chip" data-cat="llm">llama.cpp</li>
-    <li class="chip" data-cat="llm">MCP</li>
-    <li class="chip" data-cat="ml">PyTorch</li>
-    <li class="chip" data-cat="ml">Hugging Face</li>
-    <li class="chip" data-cat="ml">scikit-learn</li>
-    <li class="chip" data-cat="ml">ONNX</li>
-    <li class="chip" data-cat="ml">OpenCV</li>
-    <li class="chip" data-cat="ml">Whisper</li>
-    <li class="chip" data-cat="ml">Tesseract</li>
-    <li class="chip" data-cat="ml">NumPy</li>
-    <li class="chip" data-cat="data">pandas</li>
-    <li class="chip" data-cat="data">FAISS</li>
-    <li class="chip" data-cat="data">Chroma</li>
-    <li class="chip" data-cat="data">PostgreSQL</li>
-    <li class="chip" data-cat="data">Neo4j</li>
-    <li class="chip" data-cat="data">Redis</li>
-    <li class="chip" data-cat="data">DynamoDB</li>
-    <li class="chip" data-cat="data">SQLite</li>
-    <li class="chip" data-cat="backend">Python</li>
-    <li class="chip" data-cat="backend">FastAPI</li>
-    <li class="chip" data-cat="backend">Django</li>
-    <li class="chip" data-cat="backend">Celery</li>
-    <li class="chip" data-cat="backend">Streamlit</li>
-    <li class="chip" data-cat="backend">JavaScript</li>
-    <li class="chip" data-cat="backend">Node.js</li>
-    <li class="chip" data-cat="backend">WebAssembly</li>
-    <li class="chip" data-cat="infra">Docker</li>
-    <li class="chip" data-cat="infra">AWS</li>
-    <li class="chip" data-cat="infra">Nginx</li>
-    <li class="chip" data-cat="infra">GitHub Actions</li>
-    <li class="chip" data-cat="infra">Git</li>
-    <li class="chip" data-cat="infra">Linux</li>
-  </ul>
+  <div id="homage"></div>
 </section>
 
 <!-- ============ 07 BEYOND ============ -->

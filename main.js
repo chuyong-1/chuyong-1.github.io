@@ -822,6 +822,23 @@
     if (frame1) frame1.scrollTop = 0;
     if (content) content.scrollTop = 0;
     if (el.panelBody) el.panelBody.scrollTop = 0;
+    mountDemo();
+  }
+
+  /* live demos: modules register window.Demos[key] = { mount(host) -> cleanup } */
+  let demoCleanup = null;
+  function unmountDemo() {
+    if (demoCleanup) { try { demoCleanup(); } catch (e) { console.error(e); } }
+    demoCleanup = null;
+  }
+  function mountDemo() {
+    unmountDemo();
+    const host = el.panelBody && el.panelBody.querySelector('[data-demo]');
+    if (!host) return;
+    const d = window.Demos && window.Demos[host.getAttribute('data-demo')];
+    if (d && typeof d.mount === 'function') {
+      try { const c = d.mount(host); demoCleanup = typeof c === 'function' ? c : null; } catch (e) { console.error(e); }
+    }
   }
 
   function runFlow(startDelay) {
@@ -871,6 +888,7 @@
     }
     el.panel.classList.remove('is-open');
     el.panel.setAttribute('aria-hidden', 'true');
+    setTimeout(() => { if (!panelState.open) unmountDemo(); }, 800);
     clearTimeout(panelState.restoreT);
     panelState.restoreT = setTimeout(() => { if (!panelState.open) root.style.overflow = ''; }, 800);
     const op = panelState.opener;
@@ -894,6 +912,12 @@
 
   function initPanel() {
     if (!el.panel || !projects.length) return;
+    window.openProject = (i, x, y) => {
+      const c = projects[i]; if (!c) return;
+      const r = c.getBoundingClientRect();
+      openPanel(i, x == null ? innerWidth / 2 : x, y == null ? innerHeight / 2 : y, c);
+    };
+    window.closeProject = closePanel;
     on(window, 'pointerdown', (e) => { panelState.downX = e.clientX; panelState.downY = e.clientY; }, { passive: true });
     on(document, 'click', (e) => {
       const card = e.target && e.target.closest ? e.target.closest('.proj:not(.proj--more)') : null;
