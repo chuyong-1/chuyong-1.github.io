@@ -38,3 +38,14 @@
 #bh-count b { color: var(--signal); font-weight: 500; }
 @media (prefers-reduced-motion: reduce) { .bh-chip .bh-dot { animation: none; } .bh-float { animation: none; } }
 @media (hover: none) { #bh-count { left: 12px; bottom: 12px; } }
+
+/* more noticeable transmissions */
+.bh-chip .bh-txt { color: var(--bone); }
+.bh-chip { border-color: var(--signal) !important; box-shadow: 0 0 0 1px rgba(255,79,26,.25); animation: bh-ping 2.4s var(--ease-out) infinite; }
+.bh-chip::after {
+  content: "CLICK TO COLLAPSE"; position: absolute; left: 0; top: calc(100% + 6px);
+  font: 500 9px/1 var(--f-mono); letter-spacing: .18em; color: var(--signal); opacity: .8; pointer-events: none; white-space: nowrap;
+}
+@keyframes bh-ping { 0%,70%,100% { box-shadow: 0 0 0 1px rgba(255,79,26,.25); } 80% { box-shadow: 0 0 0 7px rgba(255,79,26,0); } }
+@media (prefers-reduced-motion: reduce) { .bh-chip { animation: none; } }
+.bh-chip.eat::after, .bh-chip.out::after { opacity: 0; transition: opacity .2s linear; }

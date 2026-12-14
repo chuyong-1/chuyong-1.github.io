@@ -12,7 +12,7 @@
     'latency budget: one deep breath', 'unit test failed. so did my knee', 'cache invalidated. feelings cached',
     'round 12 of 12: still deploying', 'no LLM was harmed in this message'
   ];
-  var BAD = '#top,.interlude,#panel,#hud,#menu,#boot,a,button,p,li,h1,h2,h3,h4,h5,blockquote,input,textarea,select,label,canvas,svg,img,video,pre,code,' +
+  var BAD = '.interlude,#panel,#hud,#menu,#boot,a,button,p,li,h1,h2,h3,h4,h5,blockquote,input,textarea,select,label,canvas,svg,img,video,pre,code,' +
     '.proj,.console,.demo,[data-demo],.label,.btn,span,b,i,em,strong,small,td,th,[data-secret],[data-cx],.hero__name,.hm-stage,.hm-stagewrap,#cx,#cx-sec,#cx-hud,#bh-layer';
   var TUG_SEL = '.label,p,li,h3,h4,.btn,.idx,.pill,dt,dd,small,.proj__n,.proj__stat,.tl__item,.repo,.hero__meta,.sec__head span';
 
@@ -47,7 +47,15 @@
     var X = [x - pad, x + w / 2, x + w + pad], Y = [y - pad, y + h / 2, y + h + pad];
     for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) {
       var el = doc.elementFromPoint(X[i], Y[j]);
-      if (!el || el.closest(BAD) || hasText(el)) return false;
+      if (!el) return false;
+      var hero = el.id === 'heroCanvas';           // the hero instrument's empty sky is fair game
+      if ((!hero && el.closest(BAD)) || hasText(el)) return false;
+    }
+    // never over the hero's text blocks (they're pointer-events:none, so elementFromPoint skips them)
+    var keep = doc.querySelectorAll('.hero__name,.hero__bottom,.hero__meta,.hero__scroll');
+    for (var q = 0; q < keep.length; q++) {
+      var r = keep[q].getBoundingClientRect();
+      if (x < r.right + pad && x + w > r.left - pad && y < r.bottom + pad && y + h > r.top - pad) return false;
     }
     return true;
   }
@@ -66,7 +74,12 @@
       x = rnd(8, win.innerWidth - w - 8); y = rnd(84, win.innerHeight - h - 70);
       ok = spotOK(x, y, w, h);
     }
-    if (!ok) { layer.removeChild(b); return false; }
+    if (!ok) {
+      // fallback dock: just above the bottom HUD, centred — so a transmission always gets through
+      x = (win.innerWidth - w) / 2 + rnd(-60, 60); y = win.innerHeight - h - 96;
+      var under = doc.elementFromPoint(x + w / 2, y + h / 2);
+      if (!under || under.closest('#panel,#menu,input,textarea,select,.console,[data-demo]')) { layer.removeChild(b); return false; }
+    }
     b.style.left = Math.round(x + sx) + 'px'; b.style.top = Math.round(y + sy) + 'px'; b.style.visibility = '';
     chips.push(b);
     void b.offsetWidth; b.classList.add('in');
@@ -84,8 +97,11 @@
     timer = setTimeout(function () {
       var ok = false;
       try { ok = spawn(); } catch (e) {}
-      if (ok) schedule(false); else timer = setTimeout(function () { schedule(false); }, 3000);
-    }, first ? 6000 : rnd(12000, 20000));
+      if (ok) schedule(false); else timer = setTimeout(function retry() {
+        var ok2 = false; try { ok2 = spawn(); } catch (e) {}
+        if (ok2) schedule(false); else timer = setTimeout(retry, 2500);
+      }, 2500);
+    }, first ? 4000 : rnd(9000, 15000));
   }
 
   /* ---------------- the black hole ---------------- */
