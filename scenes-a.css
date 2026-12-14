@@ -245,3 +245,23 @@
   .sa-hangar .sa-big { top: 40%; }
 }
 @media (max-width: 820px) { .sa-hangar .sa-big { font-size: 16vw; } }
+
+/* ===== HANGAR v3: living specimens ===== */
+.sa-g2-crk { position: absolute; inset: 0; z-index: 6; pointer-events: none; opacity: 0; }
+.sa-g2-crk svg { width: 100%; height: 100%; }
+.sa-g2-crk polyline { fill: none; stroke: var(--bone); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-opacity: .9; }
+.sa-g2-st { position: absolute; right: 12px; bottom: 9px; z-index: 6; font: 500 10px/1 var(--f-mono); letter-spacing: .2em; color: var(--amber); pointer-events: none; }
+.sa-g2-st.hi { color: var(--signal); }
+.sa-g2-win svg .lid, .sa-g2-win svg .lidv { fill: var(--ink-2); }
+.sa-g2-win svg .lidl { stroke: var(--signal); stroke-width: 1.5; opacity: 0; }
+.sa-g2-win svg .pp { fill: var(--signal); }
+.sa-g2-win svg .wr { fill: none; stroke: var(--bone); stroke-opacity: .55; stroke-width: 1.2; }
+.sa-g2-win svg .fp { fill: var(--bone); opacity: 0; }
+.sa-g2-win svg .zl { stroke: var(--signal); stroke-width: 2; opacity: 0; }
+.sa-g2-win svg .zb { fill: var(--ink); stroke: var(--bone); stroke-opacity: .8; }
+.sa-g2-win svg .gr.fb2 { stroke: var(--bone); stroke-opacity: .32; }
+.sa-g2-docw .dl b.inf { color: var(--signal); }
+.sa-g2-docw .dl:has(b.inf) { background: rgba(255,79,26,.08); }
+.sa-g2-docw .doc.flip { background: var(--bone); color: var(--ink); }
+.sa-g2-docw .doc.flip .dl i, .sa-g2-docw .doc.flip .dh, .sa-g2-docw .doc.flip .rim { color: var(--ink); }
+.sa-g2-docw .whp { position: absolute; left: 1.4em; bottom: -2.2em; font-size: .72em; letter-spacing: .14em; color: var(--signal); white-space: nowrap; min-height: 1em; }
