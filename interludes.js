@@ -68,7 +68,8 @@
       var lb = reduced ? 0 : smooth(0, 0.1, p) * (1 - smooth(0.9, 1, p));
       it.stage.style.setProperty('--lb', lb.toFixed(3));
       it.stage.style.setProperty('--p', p.toFixed(4));
-      var cardIn = smooth(0.04, 0.12, p) * (1 - smooth(0.26, 0.34, p));
+      var ps = reduced ? 0.1 : (y - start) / vh; // card timing in viewport units so long scenes don't keep it up
+      var cardIn = smooth(0.03, 0.09, ps) * (1 - smooth(0.19, 0.25, ps));
       it.card.style.opacity = cardIn.toFixed(3);
       it.card.style.transform = 'translate(-50%,' + ((1 - cardIn) * 14).toFixed(1) + 'px)';
       it.prog.style.transform = 'scaleX(' + p.toFixed(4) + ')';
