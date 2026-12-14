@@ -12,7 +12,7 @@
     'latency budget: one deep breath', 'unit test failed. so did my knee', 'cache invalidated. feelings cached',
     'round 12 of 12: still deploying', 'no LLM was harmed in this message'
   ];
-  var BAD = '#top,#panel,#hud,#menu,#boot,a,button,p,li,h1,h2,h3,h4,h5,blockquote,input,textarea,select,label,canvas,svg,img,video,pre,code,' +
+  var BAD = '#top,.interlude,#panel,#hud,#menu,#boot,a,button,p,li,h1,h2,h3,h4,h5,blockquote,input,textarea,select,label,canvas,svg,img,video,pre,code,' +
     '.proj,.console,.demo,[data-demo],.label,.btn,span,b,i,em,strong,small,td,th,[data-secret],[data-cx],.hero__name,.hm-stage,.hm-stagewrap,#cx,#cx-sec,#cx-hud,#bh-layer';
   var TUG_SEL = '.label,p,li,h3,h4,.btn,.idx,.pill,dt,dd,small,.proj__n,.proj__stat,.tl__item,.repo,.hero__meta,.sec__head span';
 

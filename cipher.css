@@ -1,0 +1,20 @@
+/* cipher.css — drag-selection "encryption" overlay. Namespace: cf- */
+::selection { background: var(--signal, #ff4f1a); color: var(--ink, #0b0b0a); }
+#cf-canvas {
+  position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; pointer-events: none;
+  z-index: calc(var(--z-cursor, 10001) - 4); visibility: hidden;
+}
+#cf-canvas.on { visibility: visible; }
+#cf-chip {
+  position: fixed; left: 0; top: 0; z-index: calc(var(--z-cursor, 10001) - 3); pointer-events: none;
+  display: flex; flex-direction: column; gap: 3px; white-space: nowrap;
+  padding: 6px 10px 5px; background: var(--ink, #0b0b0a); border: 1px solid var(--line-2, rgba(233, 229, 218, .25));
+  border-left: 3px solid var(--signal, #ff4f1a);
+  font: 500 10px/1.3 var(--f-mono, monospace); letter-spacing: .14em; text-transform: uppercase; color: var(--signal, #ff4f1a);
+  opacity: 0; transition: opacity .18s linear, border-color .2s linear; will-change: transform;
+}
+#cf-chip.on { opacity: 1; }
+#cf-chip.ok { color: var(--bone, #e9e5da); border-color: var(--bone, #e9e5da); border-left-color: var(--signal, #ff4f1a); }
+#cf-chip.warn { color: var(--amber, #f2b300); border-left-color: var(--amber, #f2b300); }
+.cf-hex { font-weight: 400; font-size: 9px; letter-spacing: .2em; color: var(--dim, #8b8779); }
+@media (hover: none) { #cf-canvas, #cf-chip { display: none !important; } }
