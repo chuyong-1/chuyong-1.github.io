@@ -37,7 +37,7 @@
 .sa-h-L b { right: 18px; } .sa-h-R b { left: 18px; }
 .sa-h-slab .m { position: absolute; top: 24px; bottom: 24px; width: 14px; background: repeating-linear-gradient(0deg, var(--line-2) 0 1px, transparent 1px 12px); }
 .sa-h-L .m { right: 44px; } .sa-h-R .m { left: 44px; }
-.sa-h-slab em { position: absolute; top: 50%; font: 500 9px/1 var(--f-mono); letter-spacing: .24em; color: var(--faint); font-style: normal; writing-mode: vertical-rl; white-space: nowrap; transform: translateY(-50%) rotate(180deg); }
+.sa-h-slab em { position: absolute; top: 50%; font: 500 9px/1 var(--f-mono); letter-spacing: .24em; color: var(--dim); font-style: normal; writing-mode: vertical-rl; white-space: nowrap; transform: translateY(-50%) rotate(180deg); }
 .sa-h-L em { left: 14px; } .sa-h-R em { right: 14px; }
 .sa-h-lamp { position: absolute; left: -6px; top: -28px; width: 12px; height: 12px; background: var(--faint); }
 .sa-h-lamp.on { background: var(--signal); }

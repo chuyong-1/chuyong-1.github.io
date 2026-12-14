@@ -25,7 +25,7 @@
 
   function mount() {
     if (layer || !doc.body) return;
-    layer = doc.createElement('div'); layer.id = 'bh-layer'; layer.setAttribute('aria-hidden', 'false');
+    layer = doc.createElement('div'); layer.id = 'bh-layer'; layer.setAttribute('aria-hidden', 'true');
     doc.body.appendChild(layer);
     counter = doc.createElement('div'); counter.id = 'bh-count'; counter.setAttribute('aria-hidden', 'true');
     doc.body.appendChild(counter);
@@ -64,7 +64,7 @@
     if (doc.querySelector('#panel.is-open,#menu.is-open')) return false;
     var text = TEXTS[(Math.random() * TEXTS.length) | 0];
     var b = doc.createElement('button');
-    b.type = 'button'; b.className = 'bh-chip'; b.setAttribute('data-cursor', 'DECODE');
+    b.type = 'button'; b.tabIndex = -1; b.className = 'bh-chip'; b.setAttribute('data-cursor', 'DECODE');
     b.setAttribute('aria-label', 'Transmission: ' + text + '. Activate to collapse it.');
     b.innerHTML = '<span class="bh-float"><i class="bh-dot"></i><span class="bh-txt">› ' + text + '</span></span>';
     if (RM()) b.classList.add('static');

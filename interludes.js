@@ -24,6 +24,21 @@
       '<div class="il__meta il__meta--r"><b class="il__tc">00:00:00:00</b> · 24 FPS</div>' +
       '<div class="il__prog"><i></i></div>';
     stage.insertBefore(scene, stage.firstChild);
+    // cinema-style skip: jumps to the end of this sequence (mouse/touch convenience; keyboard users have the skip links)
+    var skip = doc.createElement('button');
+    skip.type = 'button'; skip.className = 'il__skip'; skip.tabIndex = -1;
+    skip.setAttribute('data-cursor', 'SKIP');
+    skip.innerHTML = 'SKIP SCENE <b>▸▸</b>';
+    skip.addEventListener('click', function () {
+      var r = el.getBoundingClientRect();
+      win.scrollTo({ top: r.top + win.scrollY + el.offsetHeight - win.innerHeight * 0.15, behavior: 'smooth' });
+    });
+    stage.appendChild(skip);
+    stage.setAttribute('aria-hidden', 'true');
+    // the stage is decorative; expose a short text equivalent instead
+    var sr = doc.createElement('p'); sr.className = 'sr-only';
+    sr.textContent = 'Cinematic interlude: ' + (el.dataset.title ? el.dataset.title.charAt(0) + el.dataset.title.slice(1).toLowerCase() : 'scene ' + chap) + (el.dataset.desc ? ' \u2014 ' + el.dataset.desc : '') + '. Decorative; skip ahead to continue.';
+    el.appendChild(sr);
     el.appendChild(stage);
     return {
       el: el, stage: stage, scene: scene, key: el.dataset.scene, inst: null, mounted: false,

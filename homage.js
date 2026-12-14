@@ -122,7 +122,7 @@
           '<div class="hm-dr"><div class="hm-dr__h"><span></span><i class="hm-dr__bar"><b></b></i></div><div class="hm-dr__b"></div></div>' +
           '<div class="hm-sweep"></div>' +
           '<div class="hm-ui"></div>' +
-          '<canvas class="hm-fx"></canvas>' +
+          '<canvas class="hm-fx" aria-hidden="true"></canvas>' +
           '<div class="hm-tip"></div>' +
           '<div class="hm-flash"><b>⏎ BUILD OK</b><span></span></div>' +
           '<div class="hm-hintlive">LIVE · try it</div>' +
@@ -421,7 +421,7 @@
   /* ---- snake ---- */
   function uiSnk() {
     const root = el('div', 'hm-p hm-p--snk'); const GW = 24, GH = 14, CS = 14;
-    root.innerHTML = hdr('SNAKE · SCORE <b class="sc">00</b>', '<b class="md">AUTOPILOT</b>') + '<div class="hm-cvw" data-t="box" tabindex="0" aria-label="Snake game. Click, then use arrow keys or tap to steer."><canvas width="' + GW * CS + '" height="' + GH * CS + '"></canvas></div><div class="hm-sh" data-t="text">click · arrows / WASD · tap to steer</div>';
+    root.innerHTML = hdr('SNAKE · SCORE <b class="sc">00</b>', '<b class="md">AUTOPILOT</b>') + '<div class="hm-cvw" data-t="box" tabindex="0" role="group" aria-label="Snake game. Click, then use arrow keys or tap to steer. Tab leaves the game."><canvas aria-hidden="true" width="' + GW * CS + '" height="' + GH * CS + '"></canvas></div><div class="hm-sh" data-t="text">click · arrows / WASD · tap to steer</div>';
     const cvs = root.querySelector('canvas'), g = cvs.getContext('2d'), wrap = root.querySelector('.hm-cvw'), sc = root.querySelector('.sc'), md = root.querySelector('.md');
     let snake, dir, food, score, player = false, lastStep = 0, dead = 0;
     const V = { l: [-1, 0], r: [1, 0], u: [0, -1], d: [0, 1] };
@@ -477,7 +477,7 @@
     path('M40 60H560'); path('M240 60C270 60 280 130 310 130'); path('M310 130H440'); path('M440 130C480 130 480 60 520 60');
     const ALL = M.concat(F), MSG = ['init: scaffold repo', 'feat: feed + sim', 'feat: sparkline', 'merge agent/ui → main', 'chore: release', 'feat: tiles', 'feat: badge', 'test: 12 cases'];
     const nodes = ALL.map((p, i) => {
-      const g = mkS('g', { class: 'gc' + (i === 4 ? ' head' : ''), tabindex: '0', role: 'button', transform: 'translate(' + p[0] + ' ' + p[1] + ')' });
+      const g = mkS('g', { class: 'gc' + (i === 4 ? ' head' : ''), tabindex: '0', role: 'button', 'aria-label': 'Commit ' + (i + 1) + ' of 8', transform: 'translate(' + p[0] + ' ' + p[1] + ')' });
       g.appendChild(mkS('circle', { r: 14, class: 'hitc' })); g.appendChild(mkS('circle', { r: 6.5, class: 'dot', 'data-t': 'path' }));
       const t = mkS('text', { y: 28, 'text-anchor': 'middle', 'data-t': 'text' }); g.appendChild(t); svg.appendChild(g); return { g, t, i };
     });

@@ -22,7 +22,7 @@
 
   const mq = (q) => (window.matchMedia ? window.matchMedia(q) : { matches: false });
   const reduced = mq('(prefers-reduced-motion: reduce)').matches;
-  const finePointer = mq('(pointer: fine)').matches;
+  const finePointer = mq('(pointer: fine) and (hover: hover)').matches;
 
   const root = document.documentElement;
   const body = document.body;
@@ -142,6 +142,9 @@
       return;
     }
 
+    // keep keyboard focus out of the page while the boot overlay covers it
+    const inertEls = [$('#hud'), $('main')].filter(Boolean);
+    inertEls.forEach((n) => n.setAttribute('inert', ''));
     const logs = el.bootLog ? $$('li', el.bootLog) : [];
     const total = 1600;
     let raf = 0;
@@ -166,6 +169,7 @@
       render(1);
       try { sessionStorage.setItem('booted', '1'); } catch (e) { /* ignore */ }
       body.classList.add('is-loaded');
+      inertEls.forEach((n) => n.removeAttribute('inert'));
       setTimeout(() => el.boot.classList.add('is-gone'), 1100);
     };
 
@@ -178,6 +182,7 @@
     };
     raf = requestAnimationFrame(step);
     on(el.boot, 'click', finish);
+    on(document, 'keydown', (e) => { if (!done && (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape')) { e.preventDefault(); finish(); } });
   }
 
   /* ------------------------------------------------------------------ *
@@ -852,8 +857,8 @@
     if (flow) {
       panelState.timers.push(setTimeout(() => {
         if (!$('.flow__pulse', flow)) {
-          const p = document.createElement('i');
-          p.className = 'flow__pulse';
+          const p = document.createElement('li');
+          p.className = 'flow__pulse'; p.setAttribute('aria-hidden', 'true');
           flow.appendChild(p);
         }
       }, startDelay + nodes.length * 120 + 80));
@@ -912,6 +917,12 @@
 
   function initPanel() {
     if (!el.panel || !projects.length) return;
+    projects.forEach((c) => {
+      if (c.classList.contains('proj--more')) return;
+      c.setAttribute('aria-haspopup', 'dialog');
+      const h = document.createElement('span'); h.className = 'sr-only'; h.textContent = 'Press Enter to open project details.';
+      c.appendChild(h);
+    });
     window.openProject = (i, x, y) => {
       const c = projects[i]; if (!c) return;
       const r = c.getBoundingClientRect();

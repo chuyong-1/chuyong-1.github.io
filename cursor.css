@@ -220,7 +220,7 @@ html.cx-on input:not([type]), html.cx-on textarea, html.cx-on [contenteditable="
   opacity: 0; transition: opacity .8s linear; pointer-events: none; white-space: nowrap;
 }
 #cx-hint::before { content: "◎ "; color: var(--signal); }
-#cx-hint.on { opacity: .85; }
+#cx-hint.on { opacity: 1; }
 #cx-hint.far { opacity: 0 !important; }
 @media (hover: none) {
   [data-secret] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
@@ -259,3 +259,6 @@ html.cx-on input:not([type]), html.cx-on textarea, html.cx-on [contenteditable="
 .cx-chip.land { animation: cx-land .35s cubic-bezier(.2, 1.6, .4, 1) both; }
 @keyframes cx-land { 0% { transform: scale(1.25) rotate(-3deg); border-color: var(--bone); } 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .cx-stxt b.r { animation: none; color: var(--bone); } .cx-stxt::after { transform: scaleX(1); } }
+
+/* integration: hint sits under the hero coordinates instead of over the CTA buttons */
+#cx-hint { bottom: auto; top: 150px; right: clamp(20px, 5vw, 80px); }

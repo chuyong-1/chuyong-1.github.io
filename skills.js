@@ -66,8 +66,8 @@
   }).join('');
 
   const outHTML = PROJ.map((p, pi) =>
-    '<button type="button" class="pb-oj" data-cx="plug" data-cx-label="' + esc(p.name.toUpperCase()) + '" data-proj="' + pi + '" aria-pressed="false" aria-label="Project ' + pad2(pi + 1) + ', ' + esc(p.name) + ', ' + p.tools.length + ' inputs">' +
-    '<span class="pb-sock pb-sock--lg"><i></i></span><span class="pb-oj__txt"><span class="pb-oj__n">OUT ' + pad2(pi + 1) + '</span><span class="pb-oj__name">' + esc(p.name) + '</span></span>' +
+    '<button type="button" class="pb-oj" data-cx="plug" data-cx-label="' + esc(p.name.toUpperCase()) + '" data-proj="' + pi + '" aria-pressed="false" aria-label="OUT ' + pad2(pi + 1) + ' ' + esc(p.name) + ' ' + p.tools.length + ' IN, project output with ' + p.tools.length + ' inputs">' +
+    '<span class="pb-sock pb-sock--lg"><i></i></span> <span class="pb-oj__txt"><span class="pb-oj__n">OUT ' + pad2(pi + 1) + '</span> <span class="pb-oj__name">' + esc(p.name) + '</span></span> ' +
     '<span class="pb-oj__c"><b>' + p.tools.length + '</b> IN</span></button>').join('');
 
   const tabsHTML = ['All'].concat(CATS.map((c) => c.name)).map((n, i) =>

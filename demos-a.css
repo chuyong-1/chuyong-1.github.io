@@ -18,10 +18,10 @@
   border-bottom: 1px solid var(--line-2); background: var(--ink);
   font-family: var(--f-mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim);
 }
-.da__live b { color: var(--faint); font-weight: 400; margin: 0 2px; }
+.da__live b { color: var(--dim); font-weight: 400; margin: 0 2px; }
 .da__sig { position: relative; width: 8px; height: 8px; flex: none; }
 .da__sig i { position: absolute; inset: 0; background: var(--signal); animation: da-blink 1.4s steps(2, jump-none) infinite; }
-.da__tag { margin-left: auto; color: var(--faint); white-space: nowrap; }
+.da__tag { margin-left: auto; color: var(--dim); white-space: nowrap; }
 .da__reset {
   flex: none; background: transparent; border: 1px solid var(--line-2); padding: 5px 9px; color: var(--bone);
   font-family: var(--f-mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; border-radius: 0;
@@ -79,7 +79,7 @@
 .da-phone__chips .da-chip { padding: 6px 7px; font-size: 9px; letter-spacing: .06em; }
 .da-phone__form { display: flex; border-top: 1px solid var(--line-2); background: var(--ink-2); }
 .da-phone__form input { flex: 1; min-width: 0; background: transparent; border: 0; color: var(--bone); padding: 12px; font-family: var(--f-body); font-size: 16px; outline: none; border-radius: 0; }
-.da-phone__form input::placeholder { color: var(--faint); }
+.da-phone__form input::placeholder { color: var(--dim); }
 .da-phone__form input:focus { box-shadow: inset 2px 0 0 var(--signal); }
 .da-phone__form button { width: 46px; border: 0; border-left: 1px solid var(--line-2); background: var(--signal); color: var(--ink); font-size: 18px; border-radius: 0; }
 .da-phone__form button:hover { background: var(--bone); }
@@ -127,9 +127,9 @@
 .da-pip__sidehd { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--f-mono); font-size: 10px; letter-spacing: .16em; color: var(--dim); padding-bottom: 8px; border-bottom: 1px solid var(--line-2); }
 .da-pip__sidehd em { font-style: normal; color: var(--signal); }
 .da-pip__steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; flex: 1; }
-.da-pip__steps li { display: grid; grid-template-columns: 26px 80px 1fr auto; gap: 8px; align-items: baseline; padding: 11px 0 11px 10px; border-bottom: 1px solid var(--line); color: var(--faint); font-family: var(--f-mono); font-size: 11px; letter-spacing: .05em; transition: color .3s, background .3s; position: relative; }
+.da-pip__steps li { display: grid; grid-template-columns: 26px 80px 1fr auto; gap: 8px; align-items: baseline; padding: 11px 0 11px 10px; border-bottom: 1px solid var(--line); color: var(--dim); font-family: var(--f-mono); font-size: 11px; letter-spacing: .05em; transition: color .3s, background .3s; position: relative; }
 .da-pip__steps li::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: transparent; transition: background .3s; }
-.da-pip__n { color: var(--faint); } .da-pip__k { letter-spacing: .14em; }
+.da-pip__n { color: var(--dim); } .da-pip__k { letter-spacing: .14em; }
 .da-pip__v { color: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .da-pip__steps em { font-style: normal; color: var(--dim); font-size: 10px; }
 .da-pip__steps li.is-done { color: var(--dim); } .da-pip__steps li.is-done::before { background: var(--faint); }
@@ -138,7 +138,7 @@
 .da-pip__steps li.is-hold { animation: da-hold 1.4s ease-in-out infinite; } .da-pip__steps li.is-hold::before { background: var(--amber); }
 @keyframes da-hold { 50% { background: rgba(242, 179, 0, .1); } }
 .da-pip__tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line-2); }
-.da-pip__tiers > div { padding: 9px 10px; display: flex; flex-direction: column; gap: 2px; border-right: 1px solid var(--line); position: relative; font-family: var(--f-mono); color: var(--faint); transition: color .3s, background .3s; }
+.da-pip__tiers > div { padding: 9px 10px; display: flex; flex-direction: column; gap: 2px; border-right: 1px solid var(--line); position: relative; font-family: var(--f-mono); color: var(--dim); transition: color .3s, background .3s; }
 .da-pip__tiers > div:last-child { border-right: 0; }
 .da-pip__tiers span { font-size: 9.5px; letter-spacing: .12em; } .da-pip__tiers small { font-size: 9px; letter-spacing: .03em; }
 .da-pip__tiers i { position: absolute; top: 0; left: 0; right: 0; height: 2px; background: transparent; }
@@ -148,7 +148,7 @@
 
 /* ===================== JARVIS ===================== */
 .da-jv__pipe { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); border-bottom: 1px solid var(--line-2); }
-.da-jv__st { position: relative; padding: 11px 12px 12px; border-right: 1px solid var(--line); display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: baseline; font-family: var(--f-mono); color: var(--faint); transition: color .3s, background .3s; overflow: hidden; min-width: 0; }
+.da-jv__st { position: relative; padding: 11px 12px 12px; border-right: 1px solid var(--line); display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: baseline; font-family: var(--f-mono); color: var(--dim); transition: color .3s, background .3s; overflow: hidden; min-width: 0; }
 .da-jv__st:last-child { border-right: 0; }
 .da-jv__sn { font-size: 9.5px; } .da-jv__st b { font-size: 11px; letter-spacing: .16em; font-weight: 500; }
 .da-jv__st small { grid-column: 2; font-size: 9px; letter-spacing: .04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -162,7 +162,7 @@
 .da-jv__l { padding: 14px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .da-jv__scope { position: relative; height: 124px; border: 1px solid var(--line-2); background: var(--ink); }
 .da-jv__scope canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.da-jv__lamp { position: absolute; left: 8px; top: 8px; display: flex; align-items: center; gap: 6px; font-family: var(--f-mono); font-size: 9px; letter-spacing: .16em; color: var(--faint); transition: color .2s; }
+.da-jv__lamp { position: absolute; left: 8px; top: 8px; display: flex; align-items: center; gap: 6px; font-family: var(--f-mono); font-size: 9px; letter-spacing: .16em; color: var(--dim); transition: color .2s; }
 .da-jv__lamp i { width: 7px; height: 7px; border: 1px solid currentColor; transition: background .15s, box-shadow .15s; }
 .da-jv__lamp.is-on { color: var(--signal); } .da-jv__lamp.is-on i { background: var(--signal); box-shadow: 0 0 0 3px rgba(255, 79, 26, .2); }
 .da-jv__mode { position: absolute; right: 8px; top: 8px; font-family: var(--f-mono); font-size: 9px; letter-spacing: .16em; color: var(--dim); }
@@ -182,7 +182,7 @@
 .da-jv__row > span, .da-jv__trow > span { font-family: var(--f-mono); font-size: 9px; letter-spacing: .16em; color: var(--dim); }
 .da-jv__row p { margin: 0; font-size: 14px; line-height: 1.5; min-height: 21px; }
 .da-jv__tx { color: var(--bone); font-family: var(--f-mono); font-size: 13px !important; }
-.da-jv__ph { color: var(--faint); font-style: normal; }
+.da-jv__ph { color: var(--dim); font-style: normal; }
 .da-jv__ans { color: var(--bone); min-height: 66px; }
 .da-jv__cur { display: inline-block; width: 7px; height: 14px; background: var(--signal); vertical-align: -2px; margin-left: 2px; animation: da-blink .9s steps(2, jump-none) infinite; }
 .da-jv__cur.is-off { display: none; }
@@ -204,7 +204,7 @@
 .da-jv__meters > div:last-child { border-right: 0; }
 .da-jv__lbl { display: flex; justify-content: space-between; font-family: var(--f-mono); font-size: 9px; letter-spacing: .16em; color: var(--dim); }
 .da-jv__lbl em { font-style: normal; color: var(--bone); letter-spacing: .06em; }
-.da-jv__meters small { display: block; font-family: var(--f-mono); font-size: 9px; color: var(--faint); letter-spacing: .04em; margin-top: 2px; }
+.da-jv__meters small { display: block; font-family: var(--f-mono); font-size: 9px; color: var(--dim); letter-spacing: .04em; margin-top: 2px; }
 .da-jv__netn { display: flex; align-items: center; gap: 10px; color: var(--signal); }
 .da-jv__netn b { font-family: var(--f-display); font-weight: 900; font-size: 52px; line-height: .9; color: var(--bone); transition: color .2s; }
 .da-jv__net.is-pulse .da-jv__netn b { animation: da-zero .7s var(--ease-out); }
@@ -245,13 +245,13 @@
 .da-vr__tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--line-2); }
 .da-vr__tabs button { text-align: left; background: transparent; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 8px 9px; font-family: var(--f-mono); font-size: 10px; letter-spacing: .06em; color: var(--dim); border-radius: 0; transition: background .2s, color .2s; display: flex; gap: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .da-vr__tabs button:nth-child(2n) { border-right: 0; } .da-vr__tabs button:nth-last-child(-n+2) { border-bottom: 0; }
-.da-vr__tabs button span { color: var(--faint); }
+.da-vr__tabs button span { color: var(--dim); }
 .da-vr__tabs button:hover { color: var(--bone); }
 .da-vr__tabs button.is-sel { background: var(--bone); color: var(--ink); } .da-vr__tabs button.is-sel span { color: var(--signal); }
 .da-vr__post { border: 1px solid var(--line-2); background: var(--ink); padding: 10px; display: flex; flex-direction: column; gap: 8px; }
 .da-vr__who { display: flex; align-items: center; gap: 8px; font-family: var(--f-mono); font-size: 10px; letter-spacing: .04em; }
 .da-vr__who i { width: 16px; height: 16px; background: var(--faint); flex: none; } .da-vr__who b { font-weight: 500; }
-.da-vr__who span { margin-left: auto; color: var(--faint); font-size: 8.5px; letter-spacing: .14em; }
+.da-vr__who span { margin-left: auto; color: var(--dim); font-size: 8.5px; letter-spacing: .14em; }
 .da-vr__img { position: relative; aspect-ratio: 16 / 9; border: 1px solid var(--line-2); overflow: hidden; }
 .da-vr__img canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .da-vr__heat { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(16, 1fr); grid-template-rows: repeat(9, 1fr); pointer-events: none; }
@@ -270,8 +270,8 @@
 .da-vr__r { display: flex; flex-direction: column; min-width: 0; }
 .da-vr__det { padding: 10px 14px 12px; border-bottom: 1px solid var(--line); position: relative; }
 .da-vr__det header { display: flex; align-items: baseline; gap: 8px; font-family: var(--f-mono); font-size: 10px; letter-spacing: .14em; margin-bottom: 7px; }
-.da-vr__det header span { color: var(--faint); } .da-vr__det header b { font-weight: 500; }
-.da-vr__det header em { margin-left: auto; font-style: normal; color: var(--faint); letter-spacing: .08em; }
+.da-vr__det header span { color: var(--dim); } .da-vr__det header b { font-weight: 500; }
+.da-vr__det header em { margin-left: auto; font-style: normal; color: var(--dim); letter-spacing: .08em; }
 .da-vr__det.is-run em { color: var(--signal); animation: da-blink 1s steps(2, jump-none) infinite; }
 .da-vr__det.is-done em { color: var(--bone); } .da-vr__det.is-warn em { color: var(--amber); } .da-vr__det.is-bad em { color: var(--signal); }
 .da-vr__dbody { display: flex; flex-direction: column; gap: 7px; min-height: 52px; }
@@ -279,7 +279,7 @@
 .da-vr__flags li { font-family: var(--f-mono); font-size: 10px; border: 1px solid var(--line-2); display: inline-flex; animation: da-in .35s var(--ease-out) both; max-width: 100%; }
 .da-vr__flags li b { background: var(--signal); color: var(--ink); font-weight: 500; letter-spacing: .08em; padding: 3px 5px; font-size: 9px; }
 .da-vr__flags li span { padding: 3px 6px; color: var(--bone); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.da-vr__flags li.is-empty { border: 0; color: var(--faint); animation: none; font-size: 10px; letter-spacing: .02em; }
+.da-vr__flags li.is-empty { border: 0; color: var(--dim); animation: none; font-size: 10px; letter-spacing: .02em; }
 .da-vr__imgnote { font-family: var(--f-mono); font-size: 10px; color: var(--dim); letter-spacing: .02em; min-height: 15px; }
 .da-vr__meter { display: flex; align-items: center; gap: 10px; font-family: var(--f-mono); font-size: 10px; color: var(--dim); position: relative; }
 .da-vr__meter i { flex: 1; height: 4px; background: var(--line-2); position: relative; overflow: hidden; }
@@ -287,7 +287,7 @@
 .da-vr__meter span { min-width: 150px; text-align: right; letter-spacing: .04em; } .da-vr__meter b { color: var(--bone); font-weight: 500; }
 .da-vr__meter.is-hi b { color: var(--signal); } .da-vr__meter.is-mid b { color: var(--amber); }
 .da-vr__triple { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0; min-height: 36px; }
-.da-vr__triple .is-empty { font-family: var(--f-mono); font-size: 10px; color: var(--faint); align-self: center; }
+.da-vr__triple .is-empty { font-family: var(--f-mono); font-size: 10px; color: var(--dim); align-self: center; }
 .da-vr__t { border: 1px solid var(--line-2); padding: 4px 8px; font-size: 12.5px; display: flex; flex-direction: column; animation: da-in .35s var(--ease-out) both; background: var(--ink); }
 .da-vr__t small { font-family: var(--f-mono); font-size: 7.5px; letter-spacing: .16em; color: var(--dim); }
 .da-vr__t--relation { color: var(--dim); font-style: italic; }

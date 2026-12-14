@@ -13,35 +13,99 @@
 <meta property="og:image" content="https://chuyong-1.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Kwok Wai Taifa — Flight Deck">
+<meta property="og:locale" content="en_US">
+<meta property="og:image:alt" content="Kwok Wai Taifa — Agents that think. Code that decides.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kwok Wai Taifa · AI Engineer">
+<meta name="twitter:description" content="Agents that think. Code that decides. Multi-agent systems that are safe to ship.">
+<meta name="twitter:image" content="https://chuyong-1.github.io/og.png">
+<link rel="canonical" href="https://chuyong-1.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0b0a'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23e9e5da' stroke-width='3'/%3E%3Cpath d='M32 6v12M32 46v12M6 32h12M46 32h12' stroke='%23e9e5da' stroke-width='3'/%3E%3Crect x='28' y='28' width='8' height='8' fill='%23ff4f1a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=Big+Shoulders+Display:wght@600;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="cursor.css">
-<link rel="stylesheet" href="skills.css">
-<link rel="stylesheet" href="demos-a.css">
-<link rel="stylesheet" href="demos-b.css">
-<link rel="stylesheet" href="homage.css">
-<link rel="stylesheet" href="interludes.css">
-<link rel="stylesheet" href="scenes-a.css">
-<link rel="stylesheet" href="scenes-b.css">
-<link rel="stylesheet" href="blackhole.css">
-<link rel="stylesheet" href="cipher.css">
-<script src="cursor.js" defer></script>
-<script src="skills.js" defer></script>
-<script src="demos-a.js" defer></script>
-<script src="demos-b.js" defer></script>
-<script src="homage.js" defer></script>
-<script src="scenes-a.js" defer></script>
-<script src="scenes-b.js" defer></script>
-<script src="interludes.js" defer></script>
-<script src="blackhole.js" defer></script>
-<script src="cipher.js" defer></script>
-<script src="main.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://chuyong-1.github.io/#person",
+  "name": "Kwok Wai Taifa",
+  "alternateName": "Chuyong",
+  "jobTitle": "AI Engineer",
+  "description": "AI engineer building multi-agent systems where the model proposes and deterministic code decides.",
+  "url": "https://chuyong-1.github.io/",
+  "image": "https://chuyong-1.github.io/og.png",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "FreighAI"
+  },
+  "hasOccupation": {
+    "@type": "Occupation",
+    "name": "Forward-Deployed Engineer Intern"
+  },
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "Manipal University Jaipur"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Jaipur",
+    "addressCountry": "IN"
+  },
+  "sameAs": [
+    "https://github.com/chuyong-1",
+    "https://www.linkedin.com/in/kwok-wai-taifa-242078387/"
+  ],
+  "knowsAbout": [
+    "Multi-agent systems",
+    "Large language models",
+    "LangGraph",
+    "FastAPI",
+    "Python",
+    "PyTorch",
+    "ONNX",
+    "FAISS",
+    "Sentence-Transformers",
+    "PostgreSQL",
+    "Docker",
+    "Event-driven architecture",
+    "Agentic AI guardrails",
+    "Computer vision",
+    "OCR"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://chuyong-1.github.io/#website",
+  "url": "https://chuyong-1.github.io/",
+  "name": "Kwok Wai Taifa — Flight Deck",
+  "inLanguage": "en",
+  "author": {
+    "@id": "https://chuyong-1.github.io/#person"
+  }
+}
+</script>
+<link rel="stylesheet" href="dist/site.min.css?v=17608174">
+<script src="dist/core.min.js?v=d99d0185" defer></script>
+<script>
+/* heavy cinematic + demo code loads once the page itself has finished loading */
+window.addEventListener('load', function () {
+  var go = function () { var s = document.createElement('script'); s.src = 'dist/fx.min.js?v=dac79ec6'; document.body.appendChild(s); };
+  if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 1200 }); else setTimeout(go, 200);
+});
+</script>
 </head>
 <body>
+
+<!-- skip links -->
+<div class="skip-links">
+  <a href="#about" class="skip-link" id="skipMain">Skip to content</a>
+  <a href="#about" class="skip-link" id="skipCine">Skip cinematic sequences</a>
+</div>
 
 <!-- ============ BOOT ============ -->
 <div id="boot" aria-hidden="true">
@@ -95,16 +159,16 @@
   </div>
 
   <nav class="hud__rail" aria-hidden="true">
-    <a class="rail__tick" data-target="#top" href="#top" data-nav><i>00 START</i></a>
-    <a class="rail__tick" data-target="#about" href="#about" data-nav><i>01 ABOUT</i></a>
-    <a class="rail__tick" data-target="#approach" href="#approach" data-nav><i>02 APPROACH</i></a>
-    <a class="rail__tick" data-target="#work" href="#work" data-nav><i>03 WORK</i></a>
-    <a class="rail__tick" data-target="#gate" href="#gate" data-nav><i>04 GATE</i></a>
-    <a class="rail__tick" data-target="#experience" href="#experience" data-nav><i>05 RECORD</i></a>
-    <a class="rail__tick" data-target="#stack" href="#stack" data-nav><i>06 STACK</i></a>
-    <a class="rail__tick" data-target="#agents" href="#agents" data-nav><i>∞ HOMAGE</i></a>
-    <a class="rail__tick" data-target="#beyond" href="#beyond" data-nav><i>07 BEYOND</i></a>
-    <a class="rail__tick" data-target="#contact" href="#contact" data-nav><i>08 CONTACT</i></a>
+    <a class="rail__tick" tabindex="-1" data-target="#top" href="#top" data-nav><i>00 START</i></a>
+    <a class="rail__tick" tabindex="-1" data-target="#about" href="#about" data-nav><i>01 ABOUT</i></a>
+    <a class="rail__tick" tabindex="-1" data-target="#approach" href="#approach" data-nav><i>02 APPROACH</i></a>
+    <a class="rail__tick" tabindex="-1" data-target="#work" href="#work" data-nav><i>03 WORK</i></a>
+    <a class="rail__tick" tabindex="-1" data-target="#gate" href="#gate" data-nav><i>04 GATE</i></a>
+    <a class="rail__tick" tabindex="-1" data-target="#experience" href="#experience" data-nav><i>05 RECORD</i></a>
+    <a class="rail__tick" tabindex="-1" data-target="#stack" href="#stack" data-nav><i>06 STACK</i></a>
+    <a class="rail__tick" tabindex="-1" data-target="#agents" href="#agents" data-nav><i>∞ HOMAGE</i></a>
+    <a class="rail__tick" tabindex="-1" data-target="#beyond" href="#beyond" data-nav><i>07 BEYOND</i></a>
+    <a class="rail__tick" tabindex="-1" data-target="#contact" href="#contact" data-nav><i>08 CONTACT</i></a>
   </nav>
 
   <div id="hudSection" class="hud__section label">§00 / START</div>
@@ -126,7 +190,7 @@
 
 <!-- ============ 00 HERO ============ -->
 <section id="top" class="hero" data-section="§00 / START">
-  <canvas id="heroCanvas" data-cursor="PULSE" data-hover></canvas>
+  <canvas id="heroCanvas" aria-hidden="true" data-cursor="PULSE" data-hover></canvas>
   <div class="hero__meta hero__meta--tl label">
     <span class="dot"></span> NOW — FDE INTERN @ FREIGHAI
   </div>
@@ -151,7 +215,7 @@
   <div class="hero__scroll label"><span>SCROLL</span><i></i></div>
 </section>
 
-<div class="interlude" data-scene="launch" data-chapter="01" data-title="LIFT-OFF" aria-hidden="true"></div>
+<div class="interlude" data-scene="launch" data-chapter="01" data-title="LIFT-OFF" data-desc="a rocket launches into the About section"></div>
 
 <!-- ============ 01 ABOUT ============ -->
 <section id="about" class="sec about" data-section="§01 / ABOUT">
@@ -207,7 +271,7 @@
   </div>
 </section>
 
-<div class="interlude" data-scene="handoff" data-chapter="02" data-title="THE HANDOFF" aria-hidden="true"></div>
+<div class="interlude" data-scene="handoff" data-chapter="02" data-title="THE HANDOFF" data-desc="the model hands a proposal to deterministic code that signs it off"></div>
 
 <!-- ============ 02 APPROACH ============ -->
 <section id="approach" class="sec approach" data-section="§02 / APPROACH">
@@ -240,7 +304,7 @@
   <a href="#gate" class="btn magnetic approach__try" data-nav data-cursor="TRY">Try it live ↓</a>
 </section>
 
-<div class="interlude" data-scene="hangar" data-chapter="03" data-title="HANGAR DOORS" aria-hidden="true"></div>
+<div class="interlude" data-scene="hangar" data-chapter="03" data-title="HANGAR DOORS" data-desc="hangar doors open onto the selected work"></div>
 
 <!-- ============ 03 WORK (horizontal) ============ -->
 <section id="work" class="work" data-section="§03 / SELECTED WORK">
@@ -275,6 +339,7 @@
             <li class="flow__node flow__node--gate"><b>You approve</b><span>nothing sends without a yes</span></li>
           </ol>
           <div class="panel__tags"><span>JavaScript</span><span>Node.js</span><span>WhatsApp</span><span>Claude</span><span>Codex</span></div>
+          <a class="btn btn--solid panel__case" href="/work/pip.html" data-cursor="READ">Read the case file →</a>
           <a class="btn" href="https://github.com/chuyong-1/project-pip" target="_blank" rel="noopener">View repo ↗</a>
         </div>
       </article>
@@ -297,6 +362,7 @@
             <li class="flow__node"><b>Text-to-speech</b><span>spoken reply</span></li>
           </ol>
           <div class="panel__tags"><span>Python</span><span>llama.cpp</span><span>Whisper</span><span>TTS</span></div>
+          <a class="btn btn--solid panel__case" href="/work/jarvis.html" data-cursor="READ">Read the case file →</a>
           <a class="btn" href="https://github.com/chuyong-1/Jarvis" target="_blank" rel="noopener">View repo ↗</a>
         </div>
       </article>
@@ -318,6 +384,7 @@
             <li class="flow__node"><b>Ledger</b><span>SHA-256 hash-chained</span></li>
           </ol>
           <div class="panel__tags"><span>Python</span><span>Claude API</span><span>FastAPI</span><span>SHA-256</span></div>
+          <a class="btn btn--solid panel__case" href="/work/ai-growth.html" data-cursor="READ">Read the case file →</a>
           <a class="btn" href="https://github.com/chuyong-1/AI-Growth-Agentic-Commerce" target="_blank" rel="noopener">View repo ↗</a>
         </div>
       </article>
@@ -340,6 +407,7 @@
             <li class="flow__node"><b>Agents</b><span>IRIS · CELL · CORTEX · STROMA</span></li>
           </ol>
           <div class="panel__tags"><span>Python</span><span>Redis</span><span>PostgreSQL</span><span>Celery</span><span>MCP</span></div>
+          <a class="btn btn--solid panel__case" href="/work/nerve.html" data-cursor="READ">Read the case file →</a>
         </div>
       </article>
 
@@ -361,6 +429,7 @@
             <li class="flow__node flow__node--gate"><b>Fusion</b><span>one explainable score · INT8 models</span></li>
           </ol>
           <div class="panel__tags"><span>PyTorch</span><span>Hugging Face</span><span>ONNX</span><span>OpenCV</span></div>
+          <a class="btn btn--solid panel__case" href="/work/verity.html" data-cursor="READ">Read the case file →</a>
           <a class="btn" href="https://github.com/chuyong-1/Deep_intelligence_app" target="_blank" rel="noopener">View repo ↗</a>
         </div>
       </article>
@@ -383,6 +452,7 @@
             <li class="flow__node"><b>Rank</b><span>&lt; 8 s per batch</span></li>
           </ol>
           <div class="panel__tags"><span>Python</span><span>FAISS</span><span>Embeddings</span><span>Pydantic</span></div>
+          <a class="btn btn--solid panel__case" href="/work/hiring-agent.html" data-cursor="READ">Read the case file →</a>
           <a class="btn" href="https://github.com/chuyong-1/hiring-agent" target="_blank" rel="noopener">View repo ↗</a>
         </div>
       </article>
@@ -405,6 +475,7 @@
             <li class="flow__node flow__node--gate"><b>Re-render</b><span>your new text, in place</span></li>
           </ol>
           <div class="panel__tags"><span>WebAssembly</span><span>Tesseract</span><span>OpenCV</span><span>JavaScript</span></div>
+          <a class="btn btn--solid panel__case" href="/work/pixelscribe.html" data-cursor="READ">Read the case file →</a>
           <a class="btn" href="https://github.com/chuyong-1/Ocr" target="_blank" rel="noopener">View repo ↗</a>
         </div>
       </article>
@@ -427,6 +498,7 @@
             <li class="flow__node"><b>Audit trail</b><span>hash-chained</span></li>
           </ol>
           <div class="panel__tags"><span>Python</span><span>pandas</span><span>scikit-learn</span><span>SHA-256</span></div>
+          <a class="btn btn--solid panel__case" href="/work/fund-monitor.html" data-cursor="READ">Read the case file →</a>
           <a class="btn" href="https://github.com/chuyong-1/ads" target="_blank" rel="noopener">View repo ↗</a>
         </div>
       </article>
@@ -467,7 +539,7 @@
   </div>
 </div>
 
-<div class="interlude" data-scene="breach" data-chapter="04" data-title="BREACH ATTEMPT" aria-hidden="true"></div>
+<div class="interlude" data-scene="breach" data-chapter="04" data-title="BREACH ATTEMPT" data-desc="a simulated attack is stopped at the gate"></div>
 
 <!-- ============ 04 GATE ============ -->
 <section id="gate" class="sec gate" data-section="§04 / PLAYGROUND">
@@ -511,7 +583,7 @@
         <input id="gSign" type="range" min="1000" max="8000" step="500" value="3000">
       </label>
       <ul id="gChecks" class="checks"></ul>
-      <div id="gVerdict" class="verdict">Waiting for a proposal…</div>
+      <div id="gVerdict" class="verdict" role="status" aria-live="polite">Waiting for a proposal…</div>
     </div>
     <!-- ledger -->
     <div class="console__col">
@@ -534,7 +606,7 @@
   </dl>
 </section>
 
-<div class="interlude" data-scene="rewind" data-chapter="05" data-title="REWIND" aria-hidden="true"></div>
+<div class="interlude" data-scene="rewind" data-chapter="05" data-title="REWIND" data-desc="a tape rewinds through the career record"></div>
 
 <!-- ============ 05 EXPERIENCE ============ -->
 <section id="experience" class="sec exp" data-section="§05 / THE RECORD">
@@ -579,6 +651,9 @@
     </article>
   </div>
 
+  <!-- github activity graph -->
+  <div id="ghgraph"></div>
+
   <!-- live github -->
   <div id="repos" class="repos">
     <div class="repos__head">
@@ -597,7 +672,7 @@
   </div>
 </section>
 
-<div class="interlude" data-scene="powerup" data-chapter="06" data-title="POWER-UP" aria-hidden="true"></div>
+<div class="interlude" data-scene="powerup" data-chapter="06" data-title="POWER-UP" data-desc="a console powers up the tech stack"></div>
 
 <!-- ============ 06 STACK ============ -->
 <section id="stack" class="sec stack" data-section="§06 / STACK">
@@ -625,7 +700,7 @@
   <div id="patchbay"></div>
 </section>
 
-<div class="interlude" data-scene="warp" data-chapter="∞" data-title="INTO THE CODE" aria-hidden="true"></div>
+<div class="interlude" data-scene="warp" data-chapter="∞" data-title="INTO THE CODE" data-desc="a warp jump into the code"></div>
 
 <!-- ============ ∞ HOMAGE ============ -->
 <section id="agents" class="sec homage" data-section="§∞ / HOMAGE">
@@ -635,7 +710,7 @@
   <div id="homage"></div>
 </section>
 
-<div class="interlude" data-scene="bell" data-chapter="07" data-title="ROUND SEVEN" aria-hidden="true"></div>
+<div class="interlude" data-scene="bell" data-chapter="07" data-title="ROUND SEVEN" data-desc="a boxing bell rings for the Beyond Code section"></div>
 
 <!-- ============ 07 BEYOND ============ -->
 <section id="beyond" class="sec beyond" data-section="§07 / BEYOND CODE">
@@ -655,7 +730,7 @@
   </blockquote>
 </section>
 
-<div class="interlude" data-scene="transmit" data-chapter="08" data-title="TRANSMISSION" aria-hidden="true"></div>
+<div class="interlude" data-scene="transmit" data-chapter="08" data-title="TRANSMISSION" data-desc="a signal is transmitted toward the contact section"></div>
 
 <!-- ============ 08 CONTACT ============ -->
 <section id="contact" class="sec contact" data-section="§08 / CONTACT">
@@ -667,6 +742,53 @@
     <span class="contact__row contact__row--sig">something.</span>
   </h2>
   <p class="contact__lede" data-reveal="up">Open to conversations about AI engineering, multi-agent systems and interesting problems.</p>
+  <form class="ms" id="mission" novalidate autocomplete="off" aria-labelledby="ms-title" data-reveal="up">
+    <span class="ms__br ms__br--tl" aria-hidden="true"></span><span class="ms__br ms__br--tr" aria-hidden="true"></span><span class="ms__br ms__br--bl" aria-hidden="true"></span><span class="ms__br ms__br--br" aria-hidden="true"></span>
+    <div class="ms__head label">
+      <span id="ms-title">Mission console / Transmit through the gate</span>
+      <span class="ms__state" id="msState" aria-hidden="true">STANDBY</span>
+    </div>
+    <div class="ms__body">
+      <div class="ms__form">
+        <div class="ms__field">
+          <label class="label" for="msName">Your name</label>
+          <input class="ms__in" id="msName" name="name" type="text" maxlength="80" autocomplete="name" aria-describedby="msNameErr" placeholder="Ada Lovelace">
+          <p class="ms__err" id="msNameErr" role="alert"></p>
+        </div>
+        <div class="ms__field">
+          <label class="label" for="msOrg">Organisation (optional)</label>
+          <input class="ms__in" id="msOrg" name="org" type="text" maxlength="80" autocomplete="organization" placeholder="Analytical Engines Ltd.">
+        </div>
+        <div class="ms__field">
+          <label class="label ms__lbl" for="msBrief"><span>Mission brief</span><span class="ms__count" id="msCount" aria-live="off">0 / 1,000</span></label>
+          <textarea class="ms__in ms__ta" id="msBrief" name="brief" rows="5" aria-describedby="msBriefErr" placeholder="What are we building, and what does success look like?"></textarea>
+          <p class="ms__err" id="msBriefErr" role="alert"></p>
+        </div>
+        <fieldset class="ms__field ms__chan">
+          <legend class="label">Channel</legend>
+          <div class="ms__opts">
+            <label class="ms__opt magnetic" data-cursor="SELECT"><input type="radio" name="channel" value="email" checked><span>Email</span></label>
+            <label class="ms__opt magnetic" data-cursor="SELECT"><input type="radio" name="channel" value="linkedin"><span>LinkedIn</span></label>
+          </div>
+        </fieldset>
+        <button type="submit" class="btn btn--solid magnetic ms__go" id="msGo" data-cursor="SEND">Transmit <span aria-hidden="true">→</span></button>
+        <p class="ms__note label">Nothing leaves your browser until you press send in your own mail app.</p>
+      </div>
+      <div class="ms__gate" aria-live="polite">
+        <div class="label ms__gate-h"><span>Gate / Outbound policy</span><span id="msHash">HASH ————————</span></div>
+        <div class="ms__bar" aria-hidden="true"><i id="msBar"></i></div>
+        <ul class="ms__checks" id="msChecks">
+          <li data-k="brief"><b aria-hidden="true">·</b><span>Brief not empty</span><em>—</em></li>
+          <li data-k="len"><b aria-hidden="true">·</b><span>Length ≤ 1,000</span><em>—</em></li>
+          <li data-k="sec"><b aria-hidden="true">·</b><span>No secrets in payload</span><em>—</em></li>
+          <li data-k="human"><b aria-hidden="true">·</b><span>Human approval: YOU</span><em>—</em></li>
+        </ul>
+        <div class="ms__verdict" id="msVerdict" data-state="idle"><span id="msVerdictT">Awaiting transmission</span><small id="msVerdictS">Fill the brief and press transmit.</small></div>
+        <button type="button" class="btn btn--solid magnetic ms__send" id="msSend" data-cursor="OPEN" hidden>Send via email <span aria-hidden="true">↗</span></button>
+      </div>
+    </div>
+  </form>
+  <p class="label ms__fallback" data-reveal="up">Or skip the console</p>
   <div class="contact__actions" data-reveal="up">
     <a href="https://www.linkedin.com/in/kwok-wai-taifa-242078387/" target="_blank" rel="noopener" class="btn btn--solid magnetic" data-cursor="↗">Message me on LinkedIn</a>
     <button id="copyEmail" class="btn magnetic" data-email="kwokwaitaifa@gmail.com" data-cursor="COPY">Copy email</button>
